@@ -344,7 +344,7 @@ class Pipeline:
         # Existence holds if at least one claim about the entity grounded to a
         # real source span (the v1 rule), OR the entity name appears verbatim
         # in a scraped source. The claim test is primary: a name that varies
-        # in phrasing ("WSEI" vs its full title) must not quarantine an entity
+        # in phrasing ("GRCI" vs its full title) must not quarantine an entity
         # whose facts are demonstrably sourced.
         name_in_source = any(
             normalise(candidate.name) in normalise(source.full_text or "")

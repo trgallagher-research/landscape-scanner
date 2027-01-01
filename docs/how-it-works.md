@@ -1,6 +1,6 @@
 # How the Landscape Scanner works
 
-The Landscape Scanner turns a plain-English question — *"entrepreneurship programmes, current and past, in Kenya"* — into a landscape report you can trust: an executive overview, entity cards with key features, and a full audit trail where every claim traces back to an exact quote in a real source. It is built to be honest about what it does and doesn't know: facts can only come from sources it actually read, uncertainty is shown rather than smoothed over, and every report states exactly which search engines and models produced it. This document explains the steps it takes to aim for reliable, verifiable results.
+The Landscape Scanner turns a plain-English question — *"Which free coding clubs for children are there in Australia?"* — into a landscape report you can trust: an executive overview, entity cards with key features, and a full audit trail where every claim traces back to an exact quote in a real source. It is built to be honest about what it does and doesn't know: facts can only come from sources it actually read, uncertainty is shown rather than smoothed over, and every report states exactly which search engines and models produced it. This document explains the steps it takes to aim for reliable, verifiable results.
 
 ## Diagram A — the reliability pipeline
 

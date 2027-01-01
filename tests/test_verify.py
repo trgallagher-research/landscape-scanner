@@ -16,8 +16,8 @@ from scanner.verify import (
 )
 
 PAGE = (
-    "The Acme Youth Enterprise Fund was founded in 2015 by a coalition of banks. "
-    "It operates in 14 counties across Kenya, focusing on rural entrepreneurs. "
+    "The Acme Youth Coding Fund was founded in 2015 by a coalition of banks. "
+    "It runs clubs in 14 regions across Australia, focusing on rural children. "
     "A separate organisation, the Beta Trust, reported revenues of $1,000,000 in 2020. "
     "Annual reports are published every March."
 )
@@ -59,7 +59,7 @@ def test_exact_restoration_returns_verbatim_sentence():
 
 
 def test_fuzzy_restoration_tolerates_small_wobble():
-    result = restore("It operates in 14 counties across Kenya focusing on rural entrepreneurs", PAGE)
+    result = restore("It runs clubs in 14 regions across Australia focusing on rural children", PAGE)
     assert result is not None
     method, span = result
     assert method in ("restore_exact", "restore_fuzzy")
@@ -102,18 +102,18 @@ def test_unreachable_sources_noted_not_blamed():
 def test_llm_span_accepted_only_if_verbatim():
     """A relation-check span that is NOT verbatim in the source must be
     rejected — this is the rule that stops model fabrication."""
-    claim = Claim(text="Acme focuses on supporting rural business owners")
+    claim = Claim(text="Acme focuses on supporting young people outside cities")
 
     def lying_checker(claim_text, passages):
-        return "Acme is the leading rural finance provider"  # not in the page
+        return "Acme is the leading rural coding provider"  # not in the page
 
     result = verify_claim(claim, [scraped_source()], relation_checker=lying_checker)
     assert result.verdict == "unverified"
 
 
 def test_llm_span_accepted_when_verbatim():
-    claim = Claim(text="Acme focuses on supporting rural business owners")
-    real_span = "It operates in 14 counties across Kenya, focusing on rural entrepreneurs."
+    claim = Claim(text="Acme focuses on supporting young people outside cities")
+    real_span = "It runs clubs in 14 regions across Australia, focusing on rural children."
 
     def honest_checker(claim_text, passages):
         return real_span

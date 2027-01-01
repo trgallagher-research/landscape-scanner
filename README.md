@@ -1,7 +1,7 @@
 # Landscape Scanner
 
-Ask a landscape question in plain English — *"entrepreneurship programmes,
-initiatives and interventions, current and past, in Kenya"* — and get back a
+Ask a landscape question in plain English — *"Which free coding clubs
+for children are there in Australia?"* — and get back a
 **verification-grounded landscape report**: an executive overview you can read
 in a minute, entity cards with key features at a glance, and a full audit
 trail (every claim → the verbatim quote it came from → the source link) one
@@ -51,8 +51,8 @@ Prefer the command line?
 
 ```bash
 scanner keys                                   # show which keys are set
-scanner run --question "entrepreneurship programmes, current and past, in Kenya" \
-            --geography Kenya --budget 2.0 --out report.html
+scanner run --question "free coding clubs for children, current and past, in Australia" \
+            --geography Australia --budget 2.0 --out report.html
 ```
 
 ## Security & sharing

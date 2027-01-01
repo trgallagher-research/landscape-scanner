@@ -52,7 +52,7 @@ def test_entity_card_defaults_are_honest():
 
 def test_run_config_defaults_match_cost_targets():
     """The default funnel shape should reflect the agreed cost design."""
-    config = RunConfig(question="entrepreneurship programmes in Kenya")
+    config = RunConfig(question="coding clubs in Australia")
     assert config.budget_usd == 2.0
     assert config.shortlist_size == 25
     assert config.scrape_pages_per_entity == 3

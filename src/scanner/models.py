@@ -107,8 +107,8 @@ class SourceRef(BaseModel):
 class Claim(BaseModel):
     """A single, atomic, checkable statement about an entity.
 
-    Examples: "Founded in 2015", "Operates in 14 counties", "Funded by the
-    Mastercard Foundation". A claim with ``label`` set doubles as a key
+    Examples: "Founded in 2015", "Runs in 14 regions", "Funded by the
+    state library". A claim with ``label`` set doubles as a key
     feature shown on the entity card.
 
     Verification contract:
@@ -177,7 +177,7 @@ class RunConfig(BaseModel):
     cost target.
     """
 
-    question: str                   # e.g. "entrepreneurship programmes, current and past, in Kenya"
+    question: str                   # e.g. "free coding clubs for children, current and past, in Australia"
     geography: list[str] = Field(default_factory=list)
     budget_usd: float = 2.0         # hard, resumable stop — never exceeded
     model_profile: Literal["economy", "quality"] = "economy"

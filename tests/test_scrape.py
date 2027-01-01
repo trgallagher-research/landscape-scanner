@@ -9,8 +9,8 @@ SAMPLE_HTML = """
   <head><title>Ignored</title><style>body {color: red}</style></head>
   <body>
     <script>var ignored = true;</script>
-    <h1>Acme Youth Enterprise Fund</h1>
-    <p>Founded in 2015, the fund operates in 14 counties across Kenya.</p>
+    <h1>Acme Youth Coding Fund</h1>
+    <p>Founded in 2015, the fund runs clubs in 14 regions across Australia.</p>
     <nav>Home About Contact</nav>
   </body>
 </html>
@@ -19,7 +19,7 @@ SAMPLE_HTML = """
 
 def test_html_to_text_keeps_visible_text_only():
     text = html_to_text(SAMPLE_HTML)
-    assert "Acme Youth Enterprise Fund" in text
+    assert "Acme Youth Coding Fund" in text
     assert "Founded in 2015" in text
     assert "var ignored" not in text       # script stripped
     assert "color: red" not in text        # style stripped
@@ -115,7 +115,7 @@ def test_reader_fallback_recovers_js_shell_page(tmp_path, monkeypatch):
     class ReaderResponse:
         status_code = 200
         headers = {"content-type": "text/plain"}
-        text = "GrowthAfrica is a Nairobi-based accelerator " * 20  # rendered content
+        text = "CodeNorth is a Darwin-based coding club " * 20  # rendered content
         content = text.encode("utf-8")
 
         def raise_for_status(self):
@@ -126,9 +126,9 @@ def test_reader_fallback_recovers_js_shell_page(tmp_path, monkeypatch):
         return ReaderResponse() if url.startswith("https://r.jina.ai/") else ShellResponse()
 
     monkeypatch.setattr("scanner.scrape.httpx.get", fake_get)
-    status, text = scraper.fetch("https://growthafrica.com")
+    status, text = scraper.fetch("https://codenorth.example.org")
     assert status == "scraped"
-    assert "GrowthAfrica" in text
+    assert "CodeNorth" in text
 
 
 def test_reader_disabled_gives_up_on_blocked_page(tmp_path, monkeypatch):

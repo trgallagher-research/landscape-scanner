@@ -1,6 +1,6 @@
 """Command-line interface.
 
-    scanner run --question "..." [--geography Kenya ...] [--budget 2.0]
+    scanner run --question "..." [--geography Australia ...] [--budget 2.0]
                 [--profile economy|quality] [--out report.json]
     scanner keys                 # show which provider keys are set (never values)
 
@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
 
     run_parser = subparsers.add_parser("run", help="Run a landscape scan.")
     run_parser.add_argument("--question", required=True, help="The landscape question, in plain English.")
-    run_parser.add_argument("--geography", nargs="*", default=[], help="Geographic focus, e.g. Kenya.")
+    run_parser.add_argument("--geography", nargs="*", default=[], help="Geographic focus, e.g. Australia.")
     run_parser.add_argument("--budget", type=float, default=2.0, help="Hard spend cap in USD (default 2.0).")
     run_parser.add_argument(
         "--model-profile", choices=["economy", "quality"], default="economy", dest="model_profile",
