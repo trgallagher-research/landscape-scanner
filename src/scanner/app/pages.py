@@ -126,11 +126,11 @@ real sources.</p>
 <form method="post" action="/run">
   <label for="question">Research question</label>
   <textarea id="question" name="question" required
-    placeholder="e.g. entrepreneurship programmes, initiatives and interventions, current and past, in Kenya"></textarea>
+    placeholder="e.g. free coding clubs for children, current and past, in Australia"></textarea>
   <div class="hint">Be specific about scope. Include "past" or "current" if it matters.</div>
 
   <label for="geography">Geography (optional, comma-separated)</label>
-  <input type="text" id="geography" name="geography" placeholder="Kenya">
+  <input type="text" id="geography" name="geography" placeholder="Australia">
 
   <div class="row">
     <div>

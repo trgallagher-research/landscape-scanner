@@ -26,7 +26,7 @@ def sample_report(**overrides) -> Report:
     )
     unverified = Claim(label="Award", text="won a 2019 award", note="no supporting span found")
     base = dict(
-        run_config=RunConfig(question="entrepreneurship programmes in Kenya"),
+        run_config=RunConfig(question="coding clubs in Australia"),
         overview=Overview(headline="A finance-heavy landscape.", confidence_counts={"high": 1}),
         entities=[
             EntityCard(

@@ -79,7 +79,7 @@ def client(monkeypatch):
 
 
 def test_start_scan_returns_run_id(client):
-    r = client.post("/scans", json={"question": "programmes in Kenya", "budget_usd": 1.5})
+    r = client.post("/scans", json={"question": "coding clubs in Australia", "budget_usd": 1.5})
     assert r.status_code == 200
     body = r.json()
     assert body["run_id"] == "rid-1"

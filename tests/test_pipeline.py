@@ -19,8 +19,8 @@ from scanner.state import RunStore
 # One fake page of source text. The verification core runs FOR REAL against
 # this text — claims that appear here verify, claims that don't, don't.
 ACME_PAGE = (
-    "The Acme Youth Enterprise Fund was founded in 2015 by a coalition of banks. "
-    "It operates in 14 counties across Kenya, focusing on rural entrepreneurs. "
+    "The Acme Youth Coding Fund was founded in 2015 by a coalition of banks. "
+    "It runs clubs in 14 regions across Australia, focusing on rural children. "
     "The programme closed to new applicants in 2022."
 )
 
@@ -31,7 +31,7 @@ class StubSearchProvider(SearchProvider):
 
     def search(self, query, max_results=10):
         return [
-            SearchHit(url="https://acme.example.org/about", title="Acme Fund", snippet="Acme Youth Enterprise Fund — rural Kenya", index=self.name),
+            SearchHit(url="https://acme.example.org/about", title="Acme Fund", snippet="Acme Youth Coding Fund — rural Australia", index=self.name),
             SearchHit(url="https://ghost.example.org", title="Ghost Initiative", snippet="mentioned once", index=self.name),
         ]
 
@@ -57,14 +57,14 @@ class StubRouter:
         if task == "extract_entities":
             return prompts.ExtractOutput(
                 entities=[
-                    prompts.ExtractedEntity(name="Acme Youth Enterprise Fund", source_urls=["https://acme.example.org/about"]),
+                    prompts.ExtractedEntity(name="Acme Youth Coding Fund", source_urls=["https://acme.example.org/about"]),
                     prompts.ExtractedEntity(name="Ghost Initiative", source_urls=["https://ghost.example.org"]),
                 ]
             )
         if task == "triage":
             return prompts.TriageOutput(
                 scores=[
-                    prompts.TriageScore(name="Acme Youth Enterprise Fund", relevance=9),
+                    prompts.TriageScore(name="Acme Youth Coding Fund", relevance=9),
                     prompts.TriageScore(name="Ghost Initiative", relevance=6),
                 ]
             )
@@ -74,13 +74,13 @@ class StubRouter:
             return prompts.SpanOutput(
                 spans=[
                     prompts.Span(text="founded in 2015 by a coalition of banks", kind="fact"),
-                    prompts.Span(text="operates in 14 counties across Kenya", kind="fact"),
+                    prompts.Span(text="runs clubs in 14 regions across Australia", kind="fact"),
                     prompts.Span(text="won the 2019 Global Impact Award", kind="fact"),  # NOT in page
                 ]
             )
         if task == "attribute_population":
             return prompts.PopulateOutput(
-                one_liner="Bank-backed fund for rural Kenyan entrepreneurs.",
+                one_liner="Bank-backed fund for coding clubs in rural Australia.",
                 form="programme",
                 segment="Finance",
                 features=[
@@ -93,7 +93,7 @@ class StubRouter:
         if task == "read":
             return prompts.ReadOutput(
                 headline="A small, finance-heavy landscape.",
-                key_players=["Acme Youth Enterprise Fund"],
+                key_players=["Acme Youth Coding Fund"],
                 gaps=["No training-segment entities verified"],
             )
         raise AssertionError(f"unexpected task {task}")
@@ -101,7 +101,7 @@ class StubRouter:
 
 def make_pipeline(tmp_path, shortlist_size=1):
     config = RunConfig(
-        question="entrepreneurship programmes in Kenya",
+        question="coding clubs in Australia",
         shortlist_size=shortlist_size,
         scrape_pages_per_entity=2,
     )
@@ -128,7 +128,7 @@ def test_full_run_produces_grounded_report(tmp_path):
     assert len(report.entities) == 1
     assert len(report.long_tail) == 1
     acme = report.entities[0]
-    assert acme.name == "Acme Youth Enterprise Fund"
+    assert acme.name == "Acme Youth Coding Fund"
     assert acme.quarantined is False
     assert acme.cross_index_agreement is True  # both stub indexes returned it
 
@@ -179,58 +179,57 @@ def test_resume_skips_completed_stages(tmp_path):
 
 def test_grounded_claims_prevent_false_quarantine(tmp_path):
     """Regression: an entity whose full name is not a verbatim substring of
-    the source must NOT be quarantined when its claims still ground. The
-    live run found 'Women's Social Entrepreneurship Initiative (WSEI)' with
-    8/8 features verified yet wrongly marked 'existence NOT verified' because
-    only the exact long name was sought in the page."""
-    config = RunConfig(question="programmes in Kenya", shortlist_size=1, scrape_pages_per_entity=1)
+    the source must NOT be quarantined when its claims still ground. A live
+    run marked an entity with 8/8 features verified as 'existence NOT
+    verified', because only the exact long name was sought in the page."""
+    config = RunConfig(question="coding clubs in Australia", shortlist_size=1, scrape_pages_per_entity=1)
     router = StubRouter()
-    # Page never contains the full candidate name verbatim, only "WSEI",
+    # Page never contains the full candidate name verbatim, only "GRCI",
     # but it does contain the claim text the profile asserts.
-    page = "WSEI was launched in January 2023 and supported 25 women entrepreneurs."
+    page = "GRCI was launched in January 2023 and taught 25 girls to code."
 
     class NameVariantRouter(StubRouter):
         def call_json(self, task, system, prompt, schema, max_tokens=8192):
             if task == "extract_entities":
                 return prompts.ExtractOutput(entities=[
                     prompts.ExtractedEntity(
-                        name="Women's Social Entrepreneurship Initiative (WSEI)",
-                        source_urls=["https://wsei.example.org/about"],
+                        name="Girls' Regional Coding Initiative (GRCI)",
+                        source_urls=["https://grci.example.org/about"],
                     )
                 ])
             if task == "triage":
                 return prompts.TriageOutput(scores=[
-                    prompts.TriageScore(name="Women's Social Entrepreneurship Initiative (WSEI)", relevance=9)
+                    prompts.TriageScore(name="Girls' Regional Coding Initiative (GRCI)", relevance=9)
                 ])
             if task == "span_discovery":
                 return prompts.SpanOutput(spans=[prompts.Span(text="launched in January 2023", kind="date")])
             if task == "attribute_population":
                 return prompts.PopulateOutput(
-                    one_liner="A women's entrepreneurship initiative.",
+                    one_liner="A coding initiative for girls.",
                     form="initiative", segment="Finance",
                     features=[prompts.PopulatedFeature(label="Launch", text="launched in January 2023")],
                 )
             return super().call_json(task, system, prompt, schema, max_tokens)
 
-    class WseiSearchProvider(SearchProvider):
+    class GrciSearchProvider(SearchProvider):
         name = "serper"
 
         def search(self, query, max_results=10):
             return [SearchHit(
-                url="https://wsei.example.org/about",
-                title="WSEI", snippet="Women's entrepreneurship in Mombasa", index=self.name,
+                url="https://grci.example.org/about",
+                title="GRCI", snippet="Coding clubs for girls in Cairns", index=self.name,
             )]
 
     router = NameVariantRouter()
-    search = MultiSearch([WseiSearchProvider()])
-    store = RunStore(tmp_path / "runs", "wsei-run")
+    search = MultiSearch([GrciSearchProvider()])
+    store = RunStore(tmp_path / "runs", "grci-run")
     pipeline = Pipeline(config, router, search, store, router.meter)
     pipeline.scraper._fetch_uncached = lambda url: ("scraped", page)
 
     report = pipeline.run()
-    wsei = report.entities[0]
-    assert wsei.features[0].verdict == "verified"   # the claim grounds
-    assert wsei.quarantined is False                # so existence holds despite name mismatch
+    grci = report.entities[0]
+    assert grci.features[0].verdict == "verified"   # the claim grounds
+    assert grci.quarantined is False                # so existence holds despite name mismatch
 
 
 def test_unreachable_only_entity_is_quarantined(tmp_path):
